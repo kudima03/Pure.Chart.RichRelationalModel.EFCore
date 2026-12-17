@@ -24,13 +24,13 @@ Entity Framework Core `DbContext` for the **Pure.Chart** RichRelationalModel —
 | `Charts` | `ChartEFCoreModel` | Root chart aggregates |
 | `Types` | `ChartTypeEFCoreModel` | Chart type lookup entries |
 | `Axes` | `AxisEFCoreModel` | Axis definitions attached to charts |
-| `Series` | `ChartSeriesEFCoreModel` | Data series belonging to charts |
+| `Series` | `ChartSeriesEFCoreModel` | Data series belonging to charts (legend, axis sources, line type, `#RRGGBB` color) |
 
 `OnModelCreating` applies `ChartConfiguration`, `ChartTypeConfiguration`, `AxisConfiguration`, and `ChartSeriesConfiguration` from the companion configurations package.
 
 ## Dependencies
 
-- [`Pure.Chart.RichRelationalModel.EFCore.Models.Configurations`](https://github.com/kudima03/Pure.Chart.RichRelationalModel.EFCore.Models.Configurations/tree/0.1.0-preview.6.1.0) — EF Core `IEntityTypeConfiguration<T>` implementations for all chart entities
+- [`Pure.Chart.RichRelationalModel.EFCore.Models.Configurations`](https://github.com/kudima03/Pure.Chart.RichRelationalModel.EFCore.Models.Configurations/tree/0.1.0-preview.8.0.0) — EF Core `IEntityTypeConfiguration<T>` implementations for all chart entities
 
 ## Target Frameworks
 
