@@ -6,6 +6,23 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [0.1.0-preview.8.0.0] — 2026-12-17
+
+### Changed
+
+- **`ChartDbContext`**'s series table now has a required `Color` column
+  (max 7 characters, a `#RRGGBB` hex color), mapped from
+  `ChartSeriesEFCoreModel.Color`.
+- The axes table no longer has a unique index on `Legend`, so several axes
+  may share the same legend.
+- Requires `Pure.Chart.RichRelationalModel.EFCore.Models.Configurations`
+  0.1.0-preview.8.0.0.
+
+### Breaking Changes
+
+- Existing databases need a migration: the series table gains the `Color`
+  column and the axes table drops the `IX_Axes_Legend` unique index.
+
 ## [0.1.0-preview.7.1.0] — 2026-11-11
 
 ### Added
