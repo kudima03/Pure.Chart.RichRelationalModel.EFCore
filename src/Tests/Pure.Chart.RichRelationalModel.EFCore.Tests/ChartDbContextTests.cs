@@ -157,6 +157,36 @@ public sealed class ChartDbContextTests(ChartDbContextFixture fixture)
     }
 
     [Fact]
+    public void ChartEntityForeignKeyToChartTypeIsRestrict()
+    {
+        IForeignKey foreignKey = ForeignKey(
+            typeof(ChartEFCoreModel),
+            nameof(ChartEFCoreModel.TypeId)
+        );
+        Assert.Equal(DeleteBehavior.Restrict, foreignKey.DeleteBehavior);
+    }
+
+    [Fact]
+    public void ChartEntityForeignKeyToXAxisIsRestrict()
+    {
+        IForeignKey foreignKey = ForeignKey(
+            typeof(ChartEFCoreModel),
+            nameof(ChartEFCoreModel.XAxisId)
+        );
+        Assert.Equal(DeleteBehavior.Restrict, foreignKey.DeleteBehavior);
+    }
+
+    [Fact]
+    public void ChartEntityForeignKeyToYAxisIsRestrict()
+    {
+        IForeignKey foreignKey = ForeignKey(
+            typeof(ChartEFCoreModel),
+            nameof(ChartEFCoreModel.YAxisId)
+        );
+        Assert.Equal(DeleteBehavior.Restrict, foreignKey.DeleteBehavior);
+    }
+
+    [Fact]
     public void SeriesEntityHasRequiredColorPropertyWithMaxLengthSeven()
     {
         IEntityType? entityType = fixture.Context.Model.FindEntityType(

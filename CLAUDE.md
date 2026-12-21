@@ -33,7 +33,7 @@ This is a **single-class NuGet library** that provides an EF Core `DbContext` fo
 
 **Publishing:** triggered by pushing a semver tag matching `*.*.*`. The tag name becomes the `PackageVersion`.
 
-**Tests:** the test project (`Pure.Chart.RichRelationalModel.EFCore.Tests`) uses xunit. CI also runs mutation testing via `dotnet-stryker` with `--mutation-level Complete`.
+**Tests:** the test project (`Pure.Chart.RichRelationalModel.EFCore.Tests`) uses xunit and the EF Core InMemory provider to check the model `ChartDbContext` builds (DbSets, entities, keys, foreign keys and their delete behavior, column lengths, indexes). CI also runs mutation testing via `dotnet-stryker` with `--mutation-level Complete`; coverage and mutation score must both reach 98%.
 
 ## Code Style
 
