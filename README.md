@@ -28,9 +28,20 @@ Entity Framework Core `DbContext` for the **Pure.Chart** RichRelationalModel —
 
 `OnModelCreating` applies `ChartConfiguration`, `ChartTypeConfiguration`, `AxisConfiguration`, and `ChartSeriesConfiguration` from the companion configurations package.
 
+### Delete behavior
+
+| Foreign key | On delete |
+|-------------|-----------|
+| Chart → chart type (`TypeId`) | `RESTRICT` |
+| Chart → X axis (`XAxisId`) | `RESTRICT` |
+| Chart → Y axis (`YAxisId`) | `RESTRICT` |
+| Series → chart (`ChartId`) | `CASCADE` |
+
+Deleting a chart type or an axis that a chart still uses throws `DbUpdateException` and deletes nothing; delete or repoint the charts first. Deleting a chart deletes its series.
+
 ## Dependencies
 
-- [`Pure.Chart.RichRelationalModel.EFCore.Models.Configurations`](https://github.com/kudima03/Pure.Chart.RichRelationalModel.EFCore.Models.Configurations/tree/0.1.0-preview.8.0.0) — EF Core `IEntityTypeConfiguration<T>` implementations for all chart entities
+- [`Pure.Chart.RichRelationalModel.EFCore.Models.Configurations`](https://github.com/kudima03/Pure.Chart.RichRelationalModel.EFCore.Models.Configurations/tree/0.1.0-preview.9.0.0) — EF Core `IEntityTypeConfiguration<T>` implementations for all chart entities
 
 ## Target Frameworks
 
